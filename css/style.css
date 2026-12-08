@@ -1,0 +1,618 @@
+/* ============================================================
+   Portfólio pessoal - CSS comentado linha a linha
+   Tema escuro com fundo de tecnologia (circuitos e brilhos).
+   Cada linha de código tem uma explicação do que ela faz.
+   Os números lembram os requisitos pedidos no enunciado.
+   ============================================================ */
+
+/* 10. @font-face cria um nome de fonte para usar no site. */
+@font-face { /* abre a regra da fonte personalizada */
+    font-family: "FonteDoPortfolio"; /* dá o nome "FonteDoPortfolio" para a fonte */
+    src: local("Segoe UI"), local("Arial"); /* procura essas fontes já instaladas no computador */
+    font-display: swap; /* enquanto a fonte não carrega, mostra uma fonte reserva */
+} /* fecha a regra da fonte personalizada */
+
+/* 1. Seletor de elemento: body é toda a área visível da página. */
+body { /* início dos estilos gerais da página */
+    margin: 0; /* tira a margem padrão que o navegador coloca em volta da página */
+    font-family: "FonteDoPortfolio", Arial, sans-serif; /* define a fonte principal do texto */
+    color: #d7e3f4; /* 2. cor do texto em hexadecimal, um azul bem claro para fundo escuro */
+    background-color: #070d17; /* cor de fundo escura, quase preta, com tom azulado */
+    background-image: /* começa a lista de camadas do fundo */
+        radial-gradient(circle at 15% 10%, rgba(34, 211, 238, 0.12), transparent 45%), /* brilho ciano no canto superior esquerdo */
+        radial-gradient(circle at 85% 65%, rgba(52, 211, 153, 0.10), transparent 45%), /* brilho verde no canto inferior direito */
+        url("../images/fundo.svg"); /* 9. desenho de circuitos que se repete no fundo */
+    background-size: auto, auto, 200px 200px; /* os brilhos ocupam tudo e o desenho repete a cada 200px */
+    background-repeat: no-repeat, no-repeat, repeat; /* brilhos não repetem; circuitos repetem */
+    background-attachment: fixed, fixed, fixed; /* o fundo fica parado enquanto a página rola */
+    line-height: 1.6; /* aumenta o espaçamento entre as linhas para facilitar a leitura */
+} /* fim do body */
+
+/* Cor da seleção de texto (aquele azul quando arrastamos o mouse). */
+::selection { /* início do estilo da seleção */
+    background: rgba(34, 211, 238, 0.35); /* fundo ciano transparente */
+    color: #ffffff; /* texto branco dentro da seleção */
+} /* fim do estilo da seleção */
+
+/* 1. Seletor de elemento: a são todos os links. */
+a { /* início do estilo dos links */
+    color: rgb(94, 184, 255); /* 2. cor azul clara usando RGB em vez de hexadecimal */
+} /* fim do estilo dos links */
+
+/* 1. Seletor de elemento: img são todas as imagens. */
+img { /* início do estilo das imagens */
+    max-width: 100%; /* a imagem nunca fica maior que o espaço disponível */
+    height: auto; /* mantém a proporção original da imagem */
+} /* fim do estilo das imagens */
+
+/* 1. Seletor de elemento: p são todos os parágrafos. */
+p { /* início do estilo dos parágrafos */
+    margin: 0 0 12px; /* tira a margem de cima e deixa 12px de margem embaixo */
+} /* fim do estilo dos parágrafos */
+
+/* 1. Seletores agrupados: a mesma regra vale para h1, h2 e h3. */
+h1, h2, h3 { /* início do grupo de títulos */
+    font-family: "FonteDoPortfolio", Georgia, serif; /* fonte diferente para os títulos */
+    margin: 0 0 12px; /* sem margem em cima e 12px embaixo */
+    line-height: 1.2; /* títulos com linhas mais juntas que o texto normal */
+} /* fim do grupo de títulos */
+
+/* h2 é o título das seções. */
+h2 { /* início do estilo dos títulos de seção */
+    font-size: 28px; /* tamanho da fonte do título */
+    color: #4ade80; /* cor verde neon em hexadecimal, para destacar no fundo escuro */
+    letter-spacing: 0.4px; /* deixa as letras um pouquinho mais espaçadas */
+    text-shadow: 0 0 20px rgba(52, 211, 153, 0.3); /* brilho suave em volta do título */
+} /* fim do estilo dos títulos de seção */
+
+/* 1. Seletor de classe: .container organiza o conteúdo no centro. */
+.container { /* início da classe container */
+    width: 90%; /* ocupa 90% da largura da tela */
+    max-width: 1000px; /* mas nunca passa de 1000px */
+    margin: 0 auto; /* a margem automática centraliza a caixa na tela */
+} /* fim da classe container */
+
+/* Classe para o texto pequeno de descrição das seções. */
+.descricao-secao { /* início da classe descricao-secao */
+    color: #8fa9c4; /* azul acinzentado, mais fraco que o texto principal */
+} /* fim da classe descricao-secao */
+
+/* 1. Seletor de ID: #topo é o cabeçalho. */
+#topo { /* início do cabeçalho */
+    background: linear-gradient(90deg, #07131f, #0b2135); /* fundo escuro que vai do azul-petróleo ao azul-marinho */
+    border-bottom: 1px solid rgba(34, 211, 238, 0.3); /* linha fina ciano embaixo do cabeçalho */
+    padding: 14px 0; /* 14px de espaço em cima e embaixo, zero nas laterais */
+} /* fim do cabeçalho */
+
+/* #menu ul pega a lista de links dentro do menu. */
+#menu ul { /* início da lista do menu */
+    list-style: none; /* tira as bolinhas padrão da lista */
+    padding: 0; /* tira o preenchimento padrão da lista */
+    margin: 0; /* tira a margem padrão da lista */
+    display: flex; /* coloca os itens lado a lado */
+    flex-wrap: wrap; /* se não couberem, os itens quebram para a linha de baixo */
+    gap: 6px 14px; /* espaço entre os itens: 6px em cima/baixo e 14px nas laterais */
+} /* fim da lista do menu */
+
+/* 1. Seletor avançado descendente: só os links dentro do menu. */
+#menu ul li a { /* início do estilo dos links do menu */
+    color: #ffffff; /* texto branco para contrastar com o fundo escuro */
+    text-decoration: none; /* tira o sublinhado padrão dos links */
+    font-size: 14px; /* tamanho da fonte do menu */
+    padding: 4px 2px; /* pequeno espaço interno para facilitar o clique */
+    transition: color 0.2s ease; /* 6. a cor muda suavemente quando passa o mouse */
+} /* fim do estilo dos links do menu */
+
+/* :hover acontece quando o mouse passa em cima do link. */
+#menu ul li a:hover { /* início do efeito no link do menu */
+    color: #4ade80; /* muda o texto para verde neon */
+    text-shadow: 0 0 12px rgba(74, 222, 128, 0.5); /* adiciona um brilho no texto */
+} /* fim do efeito no link do menu */
+
+/* Classe usada no cabeçalho para alinhar nome e menu. */
+.cabecalho { /* início da classe cabecalho */
+    display: flex; /* ativa o layout flexível */
+    align-items: center; /* alinha nome e menu no meio da altura */
+    justify-content: space-between; /* joga o nome para um lado e o menu para o outro */
+    gap: 16px; /* espaço entre o nome e o menu */
+    flex-wrap: wrap; /* permite quebrar linha em telas pequenas */
+} /* fim da classe cabecalho */
+
+/* Classe do nome que aparece no cabeçalho. */
+.logo { /* início da classe logo */
+    color: #ffffff; /* texto branco */
+    font-weight: bold; /* deixa o nome em negrito */
+    font-size: 18px; /* tamanho do nome */
+    text-shadow: 0 0 14px rgba(34, 211, 238, 0.5); /* brilho ciano em volta do nome */
+} /* fim da classe logo */
+
+/* 3 e 9. #inicio é o banner com vários fundos: brilhos, grade e circuitos. */
+#inicio { /* início do banner principal */
+    position: relative; /* permite posicionar as camadas animadas dentro do banner */
+    overflow: hidden; /* esconde o que passar das bordas do banner */
+    isolation: isolate; /* cria um contexto próprio para as camadas ficarem organizadas */
+    background-color: #060d18; /* cor escura de fundo caso a imagem não carregue */
+    background-image: /* começa a lista de imagens de fundo */
+        radial-gradient(circle at 80% 20%, rgba(34, 211, 238, 0.20), transparent 55%), /* brilho ciano atrás da foto */
+        radial-gradient(circle at 10% 90%, rgba(52, 211, 153, 0.16), transparent 55%), /* brilho verde no canto esquerdo */
+        linear-gradient(rgba(6, 13, 24, 0.85), rgba(4, 10, 18, 0.93)), /* 3. camada escura translúcida usando RGBA */
+        url("../images/fundo.svg"); /* 9. desenho de circuitos */
+    background-size: auto, auto, auto, 200px 200px; /* brilhos cobrem tudo e os circuitos repetem a cada 200px */
+    background-repeat: no-repeat, no-repeat, no-repeat, repeat; /* só os circuitos se repetem */
+    color: #ffffff; /* todo o texto do banner fica branco */
+    padding: 60px 0; /* espaço interno em cima e embaixo do banner */
+} /* fim do banner principal */
+
+/* 7. Camada animada: grade tecnológica que sobe sozinha no banner. */
+#inicio::before { /* início da grade animada */
+    content: ""; /* obrigatório em pseudo-elementos: cria a camada */
+    position: absolute; /* fica solta dentro do banner */
+    inset: 0; /* encosta nas quatro bordas do banner */
+    background-image: /* desenha as linhas da grade */
+        linear-gradient(rgba(77, 171, 247, 0.20) 1px, transparent 1px), /* linhas horizontais */
+        linear-gradient(90deg, rgba(77, 171, 247, 0.20) 1px, transparent 1px); /* linhas verticais */
+    background-size: 40px 40px; /* cada quadradinho da grade tem 40px */
+    animation: gradeAndar 4s linear infinite; /* 7. a grade sobe sem parar */
+    pointer-events: none; /* a camada não atrapalha cliques */
+    z-index: 0; /* fica atrás do texto */
+} /* fim da grade animada */
+
+/* 7. Camada animada: faixa de luz que varre o banner de cima para baixo. */
+#inicio::after { /* início da faixa de luz */
+    content: ""; /* cria a camada da luz */
+    position: absolute; /* fica solta dentro do banner */
+    left: 0; /* começa na borda esquerda */
+    right: 0; /* vai até a borda direita */
+    top: -160px; /* começa escondida acima do banner */
+    height: 160px; /* altura da faixa de luz */
+    background: linear-gradient(to bottom, transparent, rgba(34, 211, 238, 0.28), transparent); /* brilho suave ciano */
+    animation: varrerLuz 5s ease-in-out infinite; /* 7. a luz desce e recomeça */
+    pointer-events: none; /* não atrapalha cliques */
+    z-index: 1; /* fica acima da grade e atrás do texto */
+} /* fim da faixa de luz */
+
+/* Classe que organiza texto e foto dentro do banner. */
+.hero { /* início da classe hero */
+    position: relative; /* permite ficar acima das camadas animadas */
+    z-index: 2; /* garante que texto e foto fiquem na frente da grade e da luz */
+    display: flex; /* texto e foto ficam lado a lado */
+    align-items: center; /* alinha os dois no meio da altura */
+    justify-content: space-between; /* empurra a foto para a direita */
+    gap: 30px; /* espaço entre o texto e a foto */
+} /* fim da classe hero */
+
+/* Parte do banner que contém os textos. */
+.hero-texto { /* início da classe hero-texto */
+    flex: 1 1 420px; /* permite que o texto cresça e ocupe pelo menos 420px */
+} /* fim da classe hero-texto */
+
+/* h1 dentro do banner é o título principal da página. */
+.hero h1 { /* início do título principal */
+    font-size: 40px; /* título bem grande */
+    animation: aparecer 1s ease-out; /* 7. animação que faz o título aparecer em 1 segundo */
+} /* fim do título principal */
+
+/* Parágrafo de apresentação abaixo do título. */
+.chamada { /* início da classe chamada */
+    font-size: 17px; /* texto um pouco maior que o normal */
+    max-width: 520px; /* limita a largura para a linha não ficar muito longa */
+} /* fim da classe chamada */
+
+/* 5. Foto com rotação, borda neon e animação. */
+.foto { /* início da classe foto */
+    width: 220px; /* largura da imagem */
+    border-radius: 12px; /* cantos arredondados */
+    border: 2px solid rgba(34, 211, 238, 0.5); /* borda ciano semitransparente */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5), 0 0 35px rgba(34, 211, 238, 0.25); /* 2. sombra preta usando RGBA + brilho ciano */
+    transform: rotate(-3deg); /* 5. gira a imagem 3 graus para a esquerda */
+    animation: balancar 5s ease-in-out infinite, brilharFoto 3.5s ease-in-out infinite; /* 7. balança e tem o brilho pulsando sem parar */
+} /* fim da classe foto */
+
+/* 2 e 3. Botões com gradiente, borda na cor do texto e brilho. */
+.botao { /* início da classe botao */
+    position: relative; /* permite posicionar o brilho que passa por dentro */
+    overflow: hidden; /* mantém o brilho dentro do botão */
+    display: inline-flex; /* organiza o conteúdo do botão */
+    align-items: center; /* centraliza o conteúdo verticalmente */
+    justify-content: center; /* centraliza o conteúdo horizontalmente */
+    vertical-align: middle; /* alinha os dois botões */
+    font-family: inherit; /* utiliza a mesma fonte nos dois botões */
+    line-height: inherit; /* mantém a mesma altura de linha */
+    background: linear-gradient(135deg, #0ea472, #1d7fd6); /* 3. gradiente verde-azul em diagonal */
+    color: #ffffff; /* cor do texto do botão */
+    border: 2px solid currentColor; /* 2. currentColor usa a cor do texto (branco) na borda */
+    border-radius: 6px; /* cantos levemente arredondados */
+    padding: 10px 16px; /* espaço interno do botão */
+    margin: 6px 8px 6px 0; /* espaço externo ao redor do botão */
+    text-decoration: none; /* tira o sublinhado quando o botão é um link */
+    font-size: 15px; /* tamanho da fonte do botão */
+    cursor: pointer; /* mostra a mãozinha quando passa o mouse */
+    box-shadow: 0 0 18px rgba(34, 211, 238, 0.18); /* brilho suave ao redor do botão */
+    transition: transform 0.2s ease, box-shadow 0.2s ease; /* 6. suaviza o movimento e a sombra */
+} /* fim da classe botao */
+
+/* 7. Brilho que atravessa o botão quando o mouse passa em cima. */
+.botao::before { /* início do brilho do botão */
+    content: ""; /* cria a faixa de brilho */
+    position: absolute; /* fica solta dentro do botão */
+    top: 0; /* encosta no topo */
+    left: -140%; /* começa fora do botão, à esquerda */
+    width: 60%; /* largura da faixa */
+    height: 100%; /* ocupa toda a altura do botão */
+    background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.4), transparent); /* brilho branco transparente */
+    transform: skewX(-20deg); /* inclina a faixa como um reflexo */
+    transition: left 0.55s ease; /* 6. o movimento do brilho é suave */
+    pointer-events: none; /* não atrapalha o clique no botão */
+} /* fim do brilho do botão */
+
+/* Quando o mouse passa, a faixa corre para o outro lado. */
+.botao:hover::before { /* início do brilho no hover */
+    left: 130%; /* joga a faixa para fora do botão, à direita */
+} /* fim do brilho no hover */
+
+/* Efeito quando o mouse passa em cima do botão. */
+.botao:hover { /* início do efeito do botão */
+    transform: translateY(-3px); /* 5. sobe o botão 3 pixels */
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45), 0 0 24px rgba(34, 211, 238, 0.35); /* sombra + brilho ciano mais forte */
+} /* fim do efeito do botão */
+
+/* Seta pequena desenhada com bordas dentro do botão. */
+.botao .seta { /* início da classe seta */
+    display: inline-block; /* comporta-se como bloco pequeno dentro do botão */
+    width: 8px; /* largura da seta */
+    height: 8px; /* altura da seta */
+    border-right: 2px solid currentColor; /* 2. lado direito da seta na cor do texto */
+    border-bottom: 2px solid currentColor; /* parte de baixo da seta na cor do texto */
+    transform: rotate(-45deg); /* 5. gira as bordas para formar uma seta */
+    margin-left: 8px; /* espaço entre o texto e a seta */
+    vertical-align: middle; /* alinha a seta com o meio do texto */
+} /* fim da classe seta */
+
+/* Todas as seções recebem espaço interno. */
+section { /* início do estilo das seções */
+    padding: 45px 0; /* 45px de espaço em cima e embaixo, zero nas laterais */
+} /* fim do estilo das seções */
+
+/* Linha fina separando uma seção da outra. */
+#sobre, #habilidades, #conexoes, #projetos, #interesses, #contato { /* início do grupo de seções */
+    border-top: 1px solid rgba(34, 211, 238, 0.08); /* linha ciano bem discreta no topo de cada seção */
+} /* fim do grupo de seções */
+
+/* Fundo um pouco mais claro para algumas seções. */
+#sobre, #habilidades, #conexoes { /* início do grupo de fundo azul-escuro */
+    background: #0b1524; /* fundo azul-marinho escuro */
+} /* fim do grupo de fundo azul-escuro */
+
+/* Fundo mais escuro para as outras seções. */
+#projetos, #interesses, #contato { /* início do grupo de fundo mais escuro */
+    background: #091120; /* fundo azul quase preto */
+} /* fim do grupo de fundo mais escuro */
+
+/* 4. CSS Columns usado no texto da biografia. */
+.texto-colunas { /* início da classe texto-colunas */
+    column-count: 2; /* 4. divide o texto em duas colunas */
+    column-gap: 32px; /* 4. deixa 32px de espaço entre as colunas */
+    column-rule: 1px solid #1e3a5f; /* desenha uma linha fina azul entre as colunas */
+} /* fim da classe texto-colunas */
+
+.texto-colunas p {
+    break-inside: avoid; /* impede que o parágrafo seja dividido */
+    margin-bottom: 16px; /* espaço entre os parágrafos */
+}
+
+/* 1. Seletores agrupados: cards e caixas compartilham o visual. */
+.card, .caixa { /* início do grupo card/caixa */
+    background: #101f33; /* fundo azul-escuro dos cards */
+    border-radius: 8px; /* cantos arredondados */
+    padding: 18px; /* espaço interno */
+} /* fim do grupo card/caixa */
+
+/* 1. Seletor avançado de filho direto: container dentro de section. */
+section > .container { /* início da regra do container filho */
+    min-width: 0; /* evita que o container estoure a largura em telas pequenas */
+} /* fim da regra do container filho */
+
+/* Grade que organiza os cards de projeto. */
+.grade-projetos { /* início da classe grade-projetos */
+    display: grid; /* ativa o layout em grade */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* cria colunas de no mínimo 250px que se ajustam sozinhas */
+    gap: 20px; /* espaço entre os cards */
+} /* fim da classe grade-projetos */
+
+/* Visual padrão de cada card de projeto. */
+.card { /* início da classe card */
+    border: 1px solid #1e3a5f; /* borda azul-escura */
+    transition: transform 0.25s ease, box-shadow 0.25s ease; /* 6. movimento e sombra suaves no hover */
+} /* fim da classe card */
+
+/* 1. Pseudo-classe :first-child pega o primeiro card da grade. */
+.card:first-child { /* início da regra do primeiro card */
+    margin-top: 0; /* garante que ele não tenha margem em cima */
+} /* fim da regra do primeiro card */
+
+/* 5. Efeito quando passa o mouse no card: sobe, cresce e ganha brilho. */
+.card:hover { /* início do efeito do card */
+    transform: translateY(-6px) scale(1.02); /* 5. sobe 6px e aumenta 2% */
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5), 0 0 25px rgba(34, 211, 238, 0.18); /* sombra + brilho ciano para dar profundidade */
+} /* fim do efeito do card */
+
+/* Imagem que fica dentro do card. */
+.card img { /* início do estilo da imagem do card */
+    width: 100%; /* ocupa toda a largura do card */
+    height: 150px; /* altura fixa para todos os cards ficarem iguais */
+    object-fit: cover; /* recorta a imagem sem amassar */
+    border-radius: 4px; /* cantos levemente arredondados */
+    background: #0a1728; /* cor escura de fundo enquanto a imagem carrega */
+} /* fim do estilo da imagem do card */
+
+/* Título dentro do card. */
+.card h3 { /* início do título do card */
+    font-size: 20px; /* tamanho do título do projeto */
+    margin-top: 14px; /* espaço entre a imagem e o título */
+} /* fim do título do card */
+
+/* Parágrafos dentro do card. */
+.card p { /* início dos parágrafos do card */
+    font-size: 14px; /* texto um pouco menor que o normal */
+} /* fim dos parágrafos do card */
+
+/* Parágrafo das tecnologias usadas no projeto. */
+.card .tech { /* início da classe tech */
+    font-size: 12px; /* texto ainda menor */
+    color: #7f9dc0; /* cor azul acinzentada */
+} /* fim da classe tech */
+
+/* 8. Border-image: borda com gradiente no card destacado. */
+.card-destaque { /* início da classe card-destaque */
+    border: 6px solid transparent; /* primeira coisa necessária: uma borda transparente */
+    border-image: linear-gradient(45deg, #22d3ee, #34d399, #3b82f6) 1; /* 8. coloca o gradiente ciano-verde-azul no lugar da borda */
+} /* fim da classe card-destaque */
+
+/* Lista de habilidades. */
+.lista-habilidades { /* início da lista de habilidades */
+    list-style: none; /* tira as bolinhas da lista */
+    padding: 0; /* tira o preenchimento padrão */
+    display: flex; /* coloca os itens lado a lado */
+    flex-wrap: wrap; /* quebra linha quando não cabem */
+    gap: 10px; /* espaço entre os itens */
+} /* fim da lista de habilidades */
+
+/* Cada habilidade é uma "pílula". */
+.lista-habilidades li { /* início do estilo de cada habilidade */
+    background: #0f2a3d; /* fundo azul-petróleo escuro */
+    border: 1px solid #1e4d63; /* borda azul mais clara */
+    border-radius: 20px; /* cantos bem arredondados */
+    padding: 6px 14px; /* espaço interno */
+    font-size: 14px; /* tamanho do texto */
+    transition: background 0.2s ease, box-shadow 0.2s ease; /* 6. mudança de cor e brilho suave no hover */
+} /* fim do estilo de cada habilidade */
+
+/* Habilidade quando o mouse passa em cima. */
+.lista-habilidades li:hover { /* início do efeito da habilidade */
+    background: #16405a; /* fundo fica um pouco mais claro */
+    box-shadow: 0 0 16px rgba(34, 211, 238, 0.25); /* brilho ciano em volta da pílula */
+} /* fim do efeito da habilidade */
+
+/* Caixa da seção de interesses. */
+.caixa { /* início da classe caixa */
+    border-left: 5px solid #22d3ee; /* linha ciano na lateral esquerda */
+    box-shadow: inset 3px 0 0 rgba(34, 211, 238, 0.15), 0 0 24px rgba(0, 0, 0, 0.3); /* brilho interno na lateral + sombra externa */
+} /* fim da classe caixa */
+
+/* Agrupa os botões das redes sociais. */
+.links-redes { /* início da classe links-redes */
+    display: flex; /* botões lado a lado */
+    flex-wrap: wrap; /* quebram linha se precisar */
+    gap: 8px; /* espaço entre eles */
+} /* fim da classe links-redes */
+
+/* 1. Seletor de atributo: links que abrem em outra aba. */
+a[target="_blank"]::after { /* início da regra do link externo */
+    content: " ↗"; /* adiciona uma setinha depois do texto do link */
+    font-size: 12px; /* tamanho da setinha */
+} /* fim da regra do link externo */
+
+/* 3. Rodapé com gradiente escuro. */
+#rodape { /* início do rodapé */
+    background: linear-gradient(90deg, #061019, #0a1f33); /* 3. gradiente horizontal azul-escuro */
+    border-top: 1px solid rgba(34, 211, 238, 0.3); /* linha ciano separando o rodapé */
+    color: #ffffff; /* texto branco */
+    padding: 22px 0; /* espaço interno em cima e embaixo */
+    text-align: center; /* centraliza o texto */
+} /* fim do rodapé */
+
+/* Parágrafo dentro do rodapé. */
+#rodape p { /* início do parágrafo do rodapé */
+    margin: 0; /* tira a margem padrão */
+    font-size: 14px; /* tamanho do texto */
+} /* fim do parágrafo do rodapé */
+
+/* 7. @keyframes define as animações que podem ser usadas. */
+@keyframes aparecer { /* início da animação "aparecer" */
+    from { opacity: 0; transform: translateY(-15px); } /* começa invisível e 15px acima */
+    to   { opacity: 1; transform: translateY(0); } /* termina visível e na posição certa */
+} /* fim da animação "aparecer" */
+
+@keyframes balancar { /* início da animação "balancar" */
+    0%   { transform: rotate(-3deg); } /* no começo, girado para a esquerda */
+    50%  { transform: rotate(3deg); } /* no meio, girado para a direita */
+    100% { transform: rotate(-3deg); } /* no fim, volta para a esquerda */
+} /* fim da animação "balancar" */
+
+/* 7. Animações do fundo tecnológico e dos brilhos. */
+@keyframes gradeAndar { /* início da animação da grade */
+    from { background-position: 0 0; } /* começa no ponto zero */
+    to   { background-position: 0 -40px; } /* sobe um quadradinho e recomeça sem emenda */
+} /* fim da animação da grade */
+
+@keyframes varrerLuz { /* início da animação da faixa de luz */
+    0%   { top: -160px; opacity: 0; } /* começa escondida acima do banner */
+    15%  { opacity: 1; } /* aparece devagar */
+    85%  { opacity: 1; } /* continua visível durante a descida */
+    100% { top: 100%; opacity: 0; } /* termina embaixo do banner e desaparece */
+} /* fim da animação da faixa de luz */
+
+@keyframes brilharFoto { /* início da animação do brilho da foto */
+    0%, 100% { box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5), 0 0 25px rgba(34, 211, 238, 0.25); } /* brilho mais fraco */
+    50%      { box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5), 0 0 60px rgba(34, 211, 238, 0.6); } /* brilho mais forte no meio */
+} /* fim da animação do brilho da foto */
+
+/* Responsividade: muda o layout conforme a largura da tela. */
+@media (max-width: 800px) { /* início da regra para telas até 800px (tablets) */
+    .hero { /* início do ajuste do banner */
+        flex-direction: column; /* texto e foto ficam um embaixo do outro */
+        text-align: center; /* centraliza os textos */
+    } /* fim do ajuste do banner */
+
+    .texto-colunas { /* início do ajuste das colunas */
+        column-count: 1; /* em telas menores o texto vira uma coluna só */
+    } /* fim do ajuste das colunas */
+
+    .hero h1 { /* início do ajuste do título */
+        font-size: 32px; /* título menor para caber no celular */
+    } /* fim do ajuste do título */
+} /* fim da regra de 800px */
+
+@media (max-width: 520px) { /* início da regra para celulares pequenos */
+    body { /* início do ajuste da fonte */
+        font-size: 15px; /* reduz um pouco o texto */
+    } /* fim do ajuste da fonte */
+
+    #menu ul { /* início do ajuste do menu */
+        gap: 4px 10px; /* diminui o espaço entre os links */
+    } /* fim do ajuste do menu */
+
+    .foto { /* início do ajuste da foto */
+        width: 180px; /* foto menor no celular */
+    } /* fim do ajuste da foto */
+
+    .botao { /* início do ajuste dos botões */
+        display: block; /* cada botão ocupa uma linha inteira */
+        text-align: center; /* texto centralizado dentro do botão */
+    } /* fim do ajuste dos botões */
+} /* fim da regra de 520px */
+
+/* ============================================================
+   11. Paged Media - versão para impressão / salvar em PDF
+   ============================================================ */
+
+/* @page configura o papel usado pelo navegador na impressão. */
+@page { /* início da configuração da página */
+    size: A4; /* tamanho do papel A4 */
+    margin: 2cm; /* margem de 2 centímetros em todos os lados */
+} /* fim da configuração da página */
+
+/* @media print só vale quando o usuário imprime ou salva em PDF. */
+@media print { /* início da regra de impressão */
+    /* esconde menu, botões e animações que não fazem sentido no papel */
+    #menu, .botao, .botao-imprimir { /* início do grupo de elementos escondidos */
+        display: none !important; /* some completamente da versão impressa */
+    } /* fim do grupo de elementos escondidos */
+
+    /* Corrige o espaçamento do banner na impressão */
+.hero {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    gap: 15px !important;
+    text-align: center;
+}
+
+/* Remove o espaço de 420px reservado ao texto */
+.hero-texto {
+    flex: none !important;
+    height: auto !important;
+    margin: 0;
+    padding: 0;
+}
+
+/* Centraliza o texto de apresentação */
+.chamada {
+    margin: 0 auto;
+}
+
+/* Ajusta a foto na impressão */
+.foto {
+    width: 180px !important;
+    height: auto !important;
+    margin: 0 !important;
+}
+
+    /* o tema escuro vira fundo branco com texto preto para economizar tinta */
+    body { /* início do ajuste da página impressa */
+        background: #ffffff; /* fundo branco para economizar tinta */
+        background-image: none; /* tira os circuitos e os brilhos do fundo */
+        color: #000000; /* texto preto para facilitar a leitura */
+        font-size: 11pt; /* tamanho em pontos, mais adequado para papel */
+        animation: none !important; /* desliga qualquer animação da página no papel */
+    } /* fim do ajuste da página impressa */
+
+
+    #inicio::before, #inicio::after { /* início do ajuste das camadas animadas */
+        display: none !important; /* esconde a grade e a faixa de luz no papel */
+    } /* fim do ajuste das camadas animadas */
+
+    #topo, #inicio, #rodape { /* início do ajuste das áreas escuras */
+        background: none; /* tira os gradientes escuros */
+        color: #000000; /* texto preto */
+        border: none; /* tira as linhas neon */
+        text-shadow: none; /* tira os brilhos do texto */
+    } /* fim do ajuste das áreas escuras */
+
+    #sobre, #habilidades, #conexoes, #projetos, #interesses, #contato { /* início do ajuste das seções */
+        background: none; /* tira os fundos escuros das seções */
+        border-top: none; /* tira as linhas entre as seções */
+    } /* fim do ajuste das seções */
+
+    #inicio { /* início do ajuste do banner impresso */
+        padding: 0 0 20px; /* tira o espaço de cima e deixa 20px embaixo */
+        animation: none !important; /* desliga o movimento dos circuitos no papel */
+    } /* fim do ajuste do banner impresso */
+
+    h2, a { /* início do ajuste dos títulos e links impressos */
+        color: #000000; /* títulos e links pretos */
+        text-shadow: none; /* sem brilho no papel */
+    } /* fim do ajuste dos títulos e links impressos */
+
+    .descricao-secao, .card .tech { /* início dos textos secundários impressos */
+        color: #333333; /* cinza escuro, mas ainda legível */
+    } /* fim dos textos secundários impressos */
+
+    .card, .caixa { /* início do ajuste dos cards impressos */
+        background: #ffffff; /* fundo branco */
+        color: #000000; /* texto preto */
+        border: 1px solid #999999; /* borda cinza fina */
+        box-shadow: none; /* tira a sombra */
+        break-inside: avoid; /* tenta não quebrar o card entre duas páginas */
+        page-break-inside: avoid; /* mesmo efeito para navegadores mais antigos */
+    } /* fim do ajuste dos cards impressos */
+
+    .lista-habilidades li { /* início do ajuste das habilidades impressas */
+        background: #ffffff; /* fundo branco */
+        border: 1px solid #999999; /* borda cinza */
+        color: #000000; /* texto preto */
+        box-shadow: none; /* tira o brilho */
+    } /* fim do ajuste das habilidades impressas */
+
+    .foto { /* início do ajuste da foto impressa */
+        border: 1px solid #999999; /* borda cinza */
+        box-shadow: none; /* tira o brilho */
+    } /* fim do ajuste da foto impressa */
+
+    .card-destaque { /* início do ajuste da borda destacada */
+        border-image: none; /* tira o gradiente da borda na impressão */
+    } /* fim do ajuste da borda destacada */
+
+    .card, .foto, .hero h1 { /* início do grupo sem animação */
+        animation: none !important; /* desliga animações */
+        transform: none !important; /* desliga rotações e deslocamentos */
+        transition: none !important; /* desliga transições */
+    } /* fim do grupo sem animação */
+
+    /* mostra o endereço dos links externos no papel */
+    a[href^="http"]::after { /* início da regra dos links impressos */
+        content: " (" attr(href) ")"; /* escreve o endereço do link entre parênteses */
+        font-size: 9pt; /* endereço em fonte menor */
+    } /* fim da regra dos links impressos */
+} /* fim da regra de impressão */

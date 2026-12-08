@@ -1,0 +1,206 @@
+<!DOCTYPE html> <!-- diz ao navegador que este é um documento HTML5 -->
+<html lang="pt-br"> <!-- abre o site e define que o idioma é português do Brasil -->
+<head> <!-- começa a parte de informações da página, que não aparece na tela -->
+    <meta charset="UTF-8"> <!-- permite usar acentos e caracteres especiais -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- faz a página se adaptar ao tamanho da tela -->
+    <title>Portfólio - Nicollas Cristante</title> <!-- texto que aparece na aba do navegador -->
+    <link rel="icon" type="image/png" href="images/favicon.png"> <!-- ícone que aparece na aba do navegador -->
+    <link rel="stylesheet" href="css/style.css"> <!-- liga este HTML com o arquivo de estilo CSS -->
+</head> <!-- fecha a parte de informações da página -->
+<body> <!-- começa o conteúdo visível da página -->
+
+<header id="topo"> <!-- cabeçalho do site, identificado como "topo" para os links -->
+    <div class="container cabecalho"> <!-- caixa que centraliza o conteúdo e organiza nome + menu -->
+        <div class="logo">Nicollas Cristante</div> <!-- nome do autor exibido no canto do cabeçalho -->
+
+        <nav id="menu"> <!-- área de navegação com os links das seções -->
+            <ul> <!-- lista de links do menu -->
+                <li><a href="#inicio">Início</a></li> <!-- link para a primeira seção -->
+                <li><a href="#sobre">Sobre</a></li> <!-- link para a seção sobre mim -->
+                <li><a href="#projetos">Projetos</a></li> <!-- link para a seção de projetos -->
+                <li><a href="#habilidades">Habilidades</a></li> <!-- link para a seção de habilidades -->
+                <li><a href="#interesses">Interesses</a></li> <!-- link para a seção de interesses -->
+                <li><a href="#conexoes">Conexões</a></li> <!-- link para a seção de redes -->
+                <li><a href="#contato">Contato</a></li> <!-- link para a seção de contato -->
+            </ul> <!-- fecha a lista de links -->
+        </nav> <!-- fecha a área de navegação -->
+    </div> <!-- fecha a caixa do cabeçalho -->
+</header> <!-- fecha o cabeçalho -->
+
+<main> <!-- começa o conteúdo principal do site -->
+
+    <!-- Apresentação inicial (hero) -->
+    <section id="inicio"> <!-- primeira seção: banner de apresentação -->
+        <div class="container hero"> <!-- caixa que organiza texto e foto lado a lado -->
+            <div class="hero-texto"> <!-- parte do banner que contém os textos -->
+                <h1>Olá, eu sou o Nicollas</h1> <!-- título principal da página -->
+
+                <p class="chamada"> <!-- parágrafo de apresentação -->
+                    Estudante de Desenvolvimento de Sistemas. Gosto de criar páginas e
+                    sistemas simples que resolvem problemas reais.
+                </p> <!-- fecha o parágrafo de apresentação -->
+
+                <a class="botao" href="#projetos">Ver meus projetos <span class="seta" aria-hidden="true"></span></a> <!-- botão-link que leva aos projetos; a seta é só decoração -->
+                <!-- botao de impressao pedido no enunciado -->
+                <button type="button" class="botao botao-imprimir" onclick="window.print()"> <!-- botão que chama a impressão do navegador -->
+                    Imprimir / salvar PDF <!-- texto do botão -->
+                </button> <!-- fecha o botão de impressão -->
+            </div> <!-- fecha a parte de textos do banner -->
+
+            <img class="foto" src="images/Perfil.png" alt="Ilustração simples de perfil"> <!-- ilustração de perfil com texto alternativo -->
+        </div> <!-- fecha a caixa do banner -->
+    </section> <!-- fecha a seção de apresentação -->
+
+    <!-- Sobre mim -->
+    <section id="sobre"> <!-- seção com a biografia -->
+        <div class="container"> <!-- caixa centralizada -->
+            <h2>Sobre mim</h2> <!-- título da seção -->
+
+            <div class="texto-colunas"> <!-- texto que o CSS divide em duas colunas -->
+                <p> <!-- primeiro parágrafo da biografia -->
+                    Estou cursando Desenvolvimento de Sistemas e estou aprendendo a
+                    montar interfaces para a web. Comecei pelo HTML e CSS e depois
+                    fui estudar PHP, JavaScript e banco de dados.
+                </p> <!-- fecha o primeiro parágrafo -->
+                
+                <p> <!-- segundo parágrafo da biografia -->
+                    Nas aulas de LIMA eu aprendi a organizar o conteúdo em seções,
+                    usar elementos semânticos e cuidar da responsividade para
+                    que o site funcione bem no celular e no computador. Também
+                    estou treinando CSS todos os dias.
+                </p> <!-- fecha o segundo parágrafo -->
+
+                <p> <!-- terceiro parágrafo da biografia -->
+                    Meu objetivo é conseguir desenvolver sistemas completos e, no
+                    futuro, trabalhar com desenvolvimento web de forma profissional.
+                </p> <!-- fecha o terceiro parágrafo -->
+
+                <p> <!-- quarto parágrafo da biografia -->
+                    Fora das aulas, gosto de jogar, ler notícias de tecnologia e
+                    assistir séries de ficção científica.
+                </p> <!-- fecha o quarto parágrafo -->
+            </div> <!-- fecha a área do texto em colunas -->
+        </div> <!-- fecha a caixa centralizada -->
+    </section> <!-- fecha a seção sobre mim -->
+
+    <!-- Projetos -->
+    <section id="projetos"> <!-- seção que mostra os projetos do GitHub -->
+        <div class="container"> <!-- caixa centralizada -->
+            <h2>Projetos</h2> <!-- título da seção -->
+            <p class="descricao-secao">Alguns trabalhos que estão no meu GitHub.</p> <!-- descrição curta da seção -->
+
+            <div class="grade-projetos"> <!-- grade que organiza os cards -->
+
+                <article class="card card-destaque"> <!-- primeiro projeto, com borda destacada -->
+                    <img src="images/techzone.png" alt="Prévia do projeto TechZone"> <!-- miniatura do projeto -->
+                    <h3>TechZone</h3> <!-- nome do projeto -->
+                    <p> <!-- descrição do projeto -->
+                        Loja virtual de componentes de informática com cadastro de
+                        usuários, carrinho, pedidos e painel administrativo.
+                    </p> <!-- fecha a descrição -->
+                    <p class="tech">PHP · PostgreSQL · HTML · CSS</p> <!-- tecnologias usadas -->
+                    <a href="https://github.com/Cristantenicollas/techzone" target="_blank" rel="noopener">Ver no GitHub</a> <!-- link para o repositório -->
+                </article> <!-- fecha o card do TechZone -->
+
+                <article class="card"> <!-- segundo projeto -->
+                    <img src="images/Mongodb.png" alt="Prévia do projeto API de Produtos"> <!-- miniatura do projeto -->
+                    <h3>API de Produtos</h3> <!-- nome do projeto -->
+                    <p> <!-- descrição do projeto -->
+                        API REST para cadastrar, listar, editar e excluir produtos
+                        usando um banco de dados não relacional.
+                    </p> <!-- fecha a descrição -->
+                    <p class="tech">Node.js · Express · MongoDB</p> <!-- tecnologias usadas -->
+                    <a href="https://github.com/Cristantenicollas/api-produtos-naorelacional" target="_blank" rel="noopener">Ver no GitHub</a> <!-- link para o repositório -->
+                </article> <!-- fecha o card da API de Produtos -->
+
+                <article class="card"> <!-- terceiro projeto -->
+                    <img src="images/AlunosCadastro.png" alt="Prévia do projeto Cadastro de Alunos"> <!-- miniatura do projeto -->
+                    <h3>Cadastro de Alunos</h3> <!-- nome do projeto -->
+                    <p> <!-- descrição do projeto -->
+                        API de alunos com operações CRUD e demonstração publicada
+                        na internet para testar as rotas.
+                    </p> <!-- fecha a descrição -->
+                    <p class="tech">JavaScript · Node.js · MongoDB</p> <!-- tecnologias usadas -->
+                    <a href="https://github.com/Cristantenicollas/MongoDB" target="_blank" rel="noopener">Ver no GitHub</a> <!-- link para o repositório -->
+                    <a href="https://mongodb-pkb0.onrender.com" target="_blank" rel="noopener">Ver demonstração</a> <!-- link para a versão publicada -->
+                </article> <!-- fecha o card do Cadastro de Alunos -->
+
+            </div> <!-- fecha a grade de projetos -->
+        </div> <!-- fecha a caixa centralizada -->
+    </section> <!-- fecha a seção de projetos -->
+
+    <!-- Habilidades -->
+    <section id="habilidades"> <!-- seção de habilidades -->
+        <div class="container"> <!-- caixa centralizada -->
+            <h2>Habilidades</h2> <!-- título da seção -->
+            <ul class="lista-habilidades"> <!-- lista de tecnologias que sei usar -->
+                <li>HTML5</li> <!-- item da lista -->
+                <li>CSS3</li> <!-- item da lista -->
+                <li>JavaScript</li> <!-- item da lista -->
+                <li>PHP</li> <!-- item da lista -->
+                <li>PostgreSQL</li> <!-- item da lista -->
+                <li>MongoDB</li> <!-- item da lista -->
+                <li>Responsividade</li> <!-- item da lista -->
+                <li>Git e GitHub</li> <!-- item da lista -->
+            </ul> <!-- fecha a lista de habilidades -->
+        </div> <!-- fecha a caixa centralizada -->
+    </section> <!-- fecha a seção de habilidades -->
+
+    <!-- Interesses pessoais -->
+    <section id="interesses"> <!-- seção livre com gostos pessoais -->
+        <div class="container"> <!-- caixa centralizada -->
+            <h2>Interesses pessoais</h2> <!-- título da seção -->
+            <div class="caixa"> <!-- caixa com linha colorida na lateral -->
+                <p> <!-- parágrafo sobre hobbies -->
+                    Além da programação, gosto de jogos eletrônicos, livros de
+                    terror, séries e filmes. Também gosto de organizar meus estudos em
+                    listas e anotações simples.
+                </p> <!-- fecha o parágrafo sobre hobbies -->
+                <p> <!-- parágrafo com exemplos de interesses -->
+                    Filme preferido: A Bússola de Ouro.<br> <!-- quebra de linha dentro do parágrafo -->
+                    Série: Eu, a Patroa e as Crianças.<br> <!-- quebra de linha dentro do parágrafo -->
+                    Hobby: jogar no PC e estudar Linguagens de programação de noite. <!-- último interesse -->
+                </p> <!-- fecha o parágrafo com exemplos -->
+            </div> <!-- fecha a caixa -->
+        </div> <!-- fecha a caixa centralizada -->
+    </section> <!-- fecha a seção de interesses -->
+
+    <!-- Conexoes e redes -->
+    <section id="conexoes"> <!-- seção com links profissionais -->
+        <div class="container"> <!-- caixa centralizada -->
+            <h2>Conexões e redes</h2> <!-- título da seção -->
+            <p class="descricao-secao">Links para meus perfis profissionais.</p> <!-- descrição curta -->
+
+            <div class="links-redes"> <!-- agrupa os botões de redes -->
+                <a class="botao" href="https://github.com/Cristantenicollas" target="_blank" rel="noopener">GitHub</a> <!-- botão para o GitHub -->
+                <a class="botao" href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a> <!-- botão para o LinkedIn -->
+                <a class="botao" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=nicollas.goncalves@edu.senai.br" target="_blank" rel="noopener">E-mail</a>
+
+                      
+                    </a> <!-- botão que abre o aplicativo de e-mail -->
+            </div> <!-- fecha o grupo de botões -->
+        </div> <!-- fecha a caixa centralizada -->
+    </section> <!-- fecha a seção de conexões -->
+
+    <!-- Contato -->
+    <section id="contato"> <!-- seção de contato -->
+        <div class="container"> <!-- caixa centralizada -->
+            <h2>Contato</h2> <!-- título da seção -->
+            <p> <!-- texto de contato -->
+                Se quiser falar sobre os projetos ou tirar alguma dúvida,
+                mande um e-mail para
+                <a href="mailto:nicollas.goncalves@edu.senai.br">nicollas.goncalves@edu.senai.br</a>. <!-- link de e-mail -->
+            </p> <!-- fecha o texto de contato -->
+        </div> <!-- fecha a caixa centralizada -->
+    </section> <!-- fecha a seção de contato -->
+
+</main> <!-- fecha o conteúdo principal -->
+
+<footer id="rodape"> <!-- rodapé do site -->
+    <div class="container"> <!-- caixa centralizada -->
+        <p>Nícollas Cristante Gonçalves - Projeto Integrador Final - 2026</p> <!-- identificação do autor e ano -->
+    </div> <!-- fecha a caixa centralizada -->
+</footer> <!-- fecha o rodapé -->
+
+</body> <!-- fecha o corpo da página -->
+</html> <!-- fecha o documento HTML -->

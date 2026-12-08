@@ -1,0 +1,18 @@
+Nesta pasta podem ser colocadas fontes locais (.woff, .woff2 ou .ttf).
+
+No CSS foi usado @font-face apontando para fontes ja instaladas no sistema
+(Segoe UI e Arial), entao nao e preciso baixar nenhum arquivo para rodar o site.
+
+Se quiser usar um arquivo de fonte proprio, coloque ele aqui e troque o trecho:
+
+    @font-face {
+        font-family: "FonteDoPortfolio";
+        src: local("Segoe UI"), local("Arial");
+    }
+
+por algo como:
+
+    @font-face {
+        font-family: "FonteDoPortfolio";
+        src: url("../fonts/minha-fonte.woff2") format("woff2");
+    }
